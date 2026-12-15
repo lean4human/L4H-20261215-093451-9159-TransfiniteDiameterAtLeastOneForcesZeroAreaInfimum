@@ -35,9 +35,9 @@ Authors: Paul Erdős, Fritz Herzog, George Piranian
 
 Location: §4, Problem 4, printed p. 135, second question. Equation (1) on p. 125 and the opening of §4 give the polynomial and area conventions.
 
-Ghosh and Ramachandran prove the compact case above one. Ioannis Tzachristas proves the general threshold in a preprint. Declan Gessel gives an independent Lean proof verified by Jig.
+Ghosh and Ramachandran prove the compact case above one. Ioannis Tzachristas proves the general threshold in a preprint. Declan Gessel submitted a Lean proof for the same threshold to the public Jig repository.
 
-Previous manuscript commit: `ead46ae3d20d0b2a664c1a722a15032f2ce1793d`
+Previous manuscript commit: `5379020f7d682f1cf7635b5c0277544a3129c623`
 
 ## 中文题名
 
