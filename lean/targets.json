@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c1570998978647749212356b678fe995d948cb85d6bd4c0f71ee2fdb0a90b0f6",
-      "source": {
-        "revision": "d1b25b54625d5551f78512fd0f0299b267d3085c",
-        "path": "README.md",
-        "sha256": "76e217d218f171bc7395ca62151ea8e560cf66680097d37e9697a480d0eea6bb",
-        "authors": [
-          "Paul Erdős",
-          "Fritz Herzog",
-          "George Piranian"
-        ],
-        "locator": "§4, Problem 4, printed p. 135, second question. Equation (1) on p. 125 and the opening of §4 give the polynomial and area conventions.",
-        "prior_credit": "Ghosh and Ramachandran prove the compact case above one. Ioannis Tzachristas proves the general threshold in a preprint. Declan Gessel submitted a Lean proof for the same threshold to the public Jig repository."
-      },
       "reading": {
         "en": {
           "statement": "For every closed infinite set $F\\subseteq\\mathbb{C}$, does $d_\\infty(F)\\ge1$ imply $\\mu(F)=0$?",
@@ -37,7 +23,45 @@
           "title": "超限直径至少为一时单位次水平集面积的下确界是否为零？",
           "value": "把临界值处及以上的面积消失命题固定下来，覆盖容量恰为一的任意紧集和无界集合。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "容量等于一由预印本定理 1.1 处理，紧集容量大于一由命题 7.1 处理，无界情况由命题 7.2 处理。无界无限集各阶费克特直径为正无穷。有限阶从二开始，模长恰好为一的点位于严格次水平集之外。",
+        "correspondence": {
+          "conclusion": "原稿的 μ(F)=0 对应 EHP1040.polynomialSublevelInfimum F = 0，即对任意正面积容差都有某个允许的多项式使严格单位次水平集面积低于该容差。",
+          "correspondence": "有限根组与对应长度的 Lean 列表给出相同的首一乘积。费克特配置对应 Fin n 上的取值函数。按索引逐一删点的乘积恒等式推出从二阶起单调不增，使 Lean 的上极限等于原稿的极限。",
+          "definitions": "原稿把允许的多项式写成带重数的有限根组的首一乘积，对模长严格小于一的区域取平面勒贝格面积。Lean 使用非空复数列表、复数范数和复平面体积，并以扩展非负实数构造上确界、下确界与上极限。",
+          "hypotheses": "原稿与 Lean 对同一任意复数子集要求闭且无限、超限直径至少为一。后续书面结果用闭且有界推出紧致，再按容量等于一或大于一处理，并另外处理无界集。",
+          "reviewer": "site-review-gjy5F4xRefUmgCpcZUMBS4Xu4LrfIcP-gcMmukrrlEk",
+          "scope": "本题固定原刊第二问的肯定蕴含。归功依据分别为原刊、Tzachristas 预印本第 1 节及第 7 节、Jig 的固定公开提交和同提交登记。Declan Gessel 的贡献表述限于提交固定 Lean 解答。",
+          "source_statement": "1958 年原刊《Metric properties of polynomials》第 4 节第 4 题印刷页 135 的第二问给出闭无限根集、超限直径至少一与面积下确界是否为零的关系。Tzachristas 的 arXiv:2609.06050v1 推论 7.3 明述同一蕴含。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib。原刊印刷页 135 确定问题范围，预印本式（1.1）及推论 7.3 确定后续书面定义与结果。固定提交与登记的 Git blob 摘要一致。指定 KaTeX 0.19.1 成功渲染两语题稿的 30 处公式。本次静态复审核对陈述和归功，内核核验状态保留未知。",
+        "domains": "全称量词覆盖复平面中所有闭无限集。紧集部分允许不规则边界，非紧部分包括无界闭离散集。每个允许的多项式可取任意正次数，全部根在给定集合中并可重复。",
+        "evidence": {
+          "audit_sha256": "93d810defd8e88f5970bdce8ca83a0117d000684002ec6c033ca2a791ed9a777",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e61175d99ec16444ede27506a1e1fe99058a4a538dba139053508f4ac0d4db0"
+        },
+        "nonvacuity": "闭单位圆的费克特直径趋于一，半径二的圆由距离缩放得到超限直径二。复平面中的整数集是闭无限且无界的例子。每个合法根集含有一个点，可用它构造一次首一多项式。",
+        "preparer": "site-publication-d1b25b54625d5551f78512fd0f0299b267d3085c",
+        "reviewer": "site-review-gjy5F4xRefUmgCpcZUMBS4Xu4LrfIcP-gcMmukrrlEk",
+        "source_sha256": "76e217d218f171bc7395ca62151ea8e560cf66680097d37e9697a480d0eea6bb",
+        "target_digest": "c1570998978647749212356b678fe995d948cb85d6bd4c0f71ee2fdb0a90b0f6"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Fritz Herzog",
+          "George Piranian"
+        ],
+        "locator": "§4, Problem 4, printed p. 135, second question. Equation (1) on p. 125 and the opening of §4 give the polynomial and area conventions.",
+        "path": "README.md",
+        "prior_credit": "Ghosh and Ramachandran prove the compact case above one. Ioannis Tzachristas proves the general threshold in a preprint. Declan Gessel submitted a Lean proof for the same threshold to the public Jig repository.",
+        "revision": "d1b25b54625d5551f78512fd0f0299b267d3085c",
+        "sha256": "76e217d218f171bc7395ca62151ea8e560cf66680097d37e9697a480d0eea6bb"
+      },
+      "state": "ready",
+      "target_digest": "c1570998978647749212356b678fe995d948cb85d6bd4c0f71ee2fdb0a90b0f6"
     }
   }
 }
