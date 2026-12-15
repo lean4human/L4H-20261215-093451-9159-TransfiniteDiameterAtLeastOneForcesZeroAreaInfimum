@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "闭且有界的 F 在复平面中是紧集。闭无界离散集也落在量词内。有限集和非闭集均在本题域外。",
+      "clause": "closed-infinite-domain",
+      "conclusion": "零面积下确界须对每个满足这些条件的根集成立。整个命题是全称蕴含，允许的多项式可随根集变化。",
+      "definitions": "F 是复平面的子集。IsClosed 取复平面的通常拓扑，F.Infinite 表示 F 作为集合有无限多个点。",
+      "dependencies": "复数、集合闭性与无限性采用 Mathlib 的通常定义。原刊印刷页 135 和预印本推论 7.3 均直接写出这一域。",
+      "hypotheses": "Lean 的 IsClosed F 和 F.Infinite 对应两个先行假设。后接阈值假设，三项都作用于同一个 F。",
+      "nonvacuity": "闭单位圆、半径二的圆和复平面中的整数集都闭且无限，分别给出临界、严格超过阈值和无界的例子。",
+      "quantifiers": "原刊用一般的闭无限点集 F 提问。原稿写明对每一个这样的 F，Lean 在命题最外层对 Set ℂ 全称量化。",
+      "scope_and_credit": "闭无限点集的全称范围来自 Erdős、Herzog 和 Piranian 的第 4 题第二问，并由 Tzachristas 的推论 7.3 延续。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一次多项式对应单元素列表，重根对应重复元素。空列表被排除，因而排除了其乘积所给的常数一。",
+      "clause": "monic-root-products",
+      "conclusion": "将根组按顺序写成等长列表，得到完全相同的多项式及面积。调换根的顺序也保持乘积和下确界。",
+      "definitions": "rootProduct 对列表的每一项 r 乘一个 z−r 因子。有限乘积是首一多项式，重复的列表项保留相应的根重数。",
+      "dependencies": "原刊印刷页 135 指向多项式（1）。Tzachristas 预印本式（1.1）列出相同首一根乘积，并明确允许重复根。",
+      "hypotheses": "列表子类型同时要求 l ≠ [] 且对每个列表元素 z 都有 z∈F。每个允许的多项式因而是正次数且全部根在 F 内。",
+      "nonvacuity": "任取 F 中一点 a，列表 [a] 产生 z−a，其严格单位次水平集是面积为 π 的开圆盘。",
+      "quantifiers": "原稿逐一取 m≥1 和 F 中的 m 元根组。Lean 的下确界在所有满足条件的复数列表上取，列表长度可为任意正整数。",
+      "scope_and_credit": "首一多项式与指定根集的约定来自原题，后续预印本式（1.1）显式写成与冻结 Lean 目标相同的根乘积。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "模长恰好为一的点一律排除。正次数多项式的模长在无穷远处趋于无穷，因此每个这类开次水平集有有限面积。",
+      "clause": "strict-unit-area-infimum",
+      "conclusion": "每个下确界项都与该根组在原稿中的严格单位次水平集面积相等，故两端以同一面积族计算下确界。",
+      "definitions": "复数范数等于模长，volume 是复平面对应的平面勒贝格测度。iInf 作为扩展非负实数对应原稿的面积下确界。",
+      "dependencies": "原刊用 E(f) 的面积描述下确界，预印本式（1.1）明确严格不等式。固定 Lean 解答使用 Complex.volume_ball 及实坐标的保测度对应。",
+      "hypotheses": "被取面积的条件是乘积模长严格小于一。列表的非空和逐项隶属条件限定了下确界所用的多项式族。",
+      "nonvacuity": "每个允许的多项式至少有一个根。连续性保证根附近含有一个开圆盘，所以每个单独面积为正。",
+      "quantifiers": "对每一个允许的根列表，集合构造式遍历全部 z∈ℂ。Lean 在这些区域各自的体积之上取 iInf。",
+      "scope_and_credit": "原刊与后续预印本均讨论平面面积。冻结目标保留严格单位水平和对全部允许多项式求下确界这两个条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时唯一的索引对贡献两点距离，指数为一。Lean 为零阶和一阶也定义取值，只有二阶及以上参与原稿的极限。",
+      "clause": "finite-fekete-diameters",
+      "conclusion": "每个相关有限阶的 Lean diameterAt 与原稿 d_n 一致，包括由不同配置的距离乘积任意大所产生的无穷上确界。",
+      "definitions": "过滤条件 i<j 恰好枚举每对不同索引一次。dist 给出复平面距离，实指数 (n.choose 2) 的倒数给出距离乘积的几何平均。",
+      "dependencies": "冻结目标的 indexPairs、vandermondeRoot 和 diameterAt 经过命名空间对应后，与固定 Jig 解答的 Erdos1040Foundation 相同。",
+      "hypotheses": "n≥2 时配对数为正。坐标值可以重复，此时至少一个索引对距离为零，且该配置的距离乘积为零。",
+      "nonvacuity": "无限的 F 含任意给定数量的互异点。对任一 n≥2，这种配置给出严格正的有限乘积，作为上确界的下界。",
+      "quantifiers": "每个 n≥2 都对 F 中全部 n 元组取上确界。Lean 先遍历 Fin n → ℂ，再用对每个坐标的隶属证明筛出 F 中配置。",
+      "scope_and_credit": "冻结 Lean 文件标明这些定义改编自固定的 Formal Conjectures 文件。固定 Jig 解答使用等价的定义以陈述第 4 题第二问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无界 F 中可固定 n−1 个互异点，再让最后一点远离它们。对每个 n≥2，几何平均可任意大，故 d_n 和超限直径均为正无穷。",
+      "clause": "extended-limit",
+      "conclusion": "扩展非负实数中的递减尾序列收敛到尾部下确界，且上极限取同一值。Lean 的 limsup 因而实现原稿的极限。",
+      "definitions": "对 n+1 个点逐一删去一点，每对距离在所得 n 点乘积中出现 n−1 次。归一化后，所得 n 点几何平均的乘积等于完整几何平均的 n+1 次方。",
+      "dependencies": "固定 Jig 解答的 Erdos1040Fekete 中，prod_vandermondeRoot_delete 与 diameterAt_antitoneOn 分别给出删点恒等式和递减尾部。",
+      "hypotheses": "对删点后的各项使用 d_n 作上界可得 d_{n+1}≤d_n。该论证对每个 n≥2 成立，也允许上界为正无穷。",
+      "nonvacuity": "单位圆取 n 次单位根得到几何平均 n 的 1/(n−1) 次方，范德蒙德行列式的 Hadamard 上界给出同值，故超限直径为一。",
+      "quantifiers": "Lean 在自然数 atTop 上取上极限。阶数满足 n≥2 是最终成立的条件，故有限个前置取值对结果无影响。",
+      "scope_and_credit": "扩展值保留原题未加有界限制的适用范围。后续预印本的命题 7.2 明确把无界集作为独立情形处理。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任意容量一紧集由定理 1.1 覆盖，容量大于一紧集由命题 7.1 覆盖，无界集合由命题 7.2 覆盖。",
+      "clause": "inclusive-threshold",
+      "conclusion": "一旦达到阈值即推出单位次水平集面积下确界为零。这个方向对应原刊所写的 greater than or equal to 1。",
+      "definitions": "阈值一与超限直径同在扩展非负实数中比较。紧集的超限直径等于书面结果所用的对数容量。",
+      "dependencies": "原刊印刷页 135 第二问直接给出非严格阈值。预印本推论 7.3 直接给出同一条件，其证明引用定理 1.1 及命题 7.1 和 7.2。",
+      "hypotheses": "使用非严格下界，容量恰好为一已经满足前提。除闭、无限和阈值外，命题没有额外的边界光滑性条件。",
+      "nonvacuity": "闭单位圆满足等号。把它放大两倍会把各阶费克特直径及其极限都放大两倍，因此得到严格不等的例子。",
+      "quantifiers": "每个满足闭且无限的 F 各自接受一次阈值判断。Lean 在全称量词的条件链中对该 F 要求 1≤transfiniteDiameter F。",
+      "scope_and_credit": "Ghosh 和 Ramachandran 的定理 3.1 处理容量大于一的紧集。Tzachristas 在预印本中补齐任意容量一紧集并写出全范围结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每个允许的多项式在某个根附近包含正面积开集，故零下确界在任何单个允许多项式处都取不到。",
+      "clause": "zero-infimum",
+      "conclusion": "冻结 Lean 等式表达的是面积的下确界。随着容差变小，可由不同次数和不同选根的多项式提供见证。",
+      "definitions": "右端的零是扩展非负实数的最小元。所有被取下确界的面积均非负，任意小的面积上界足以确定下确界为零。",
+      "dependencies": "预印本定理 1.1 明写任意正面积容差的见证，推论 7.3 写成下确界为零。两者都使用式（1.1）的同一面积族。",
+      "hypotheses": "这个结论沿用闭且无限及超限直径至少为一的全部条件。面积始终取自同一 F 上允许的根列表。",
+      "nonvacuity": "在闭无界根集中选取距离 D 任意大的两根。二次乘积的严格次水平集包含于两根为圆心、半径 2/D 的两圆盘之并，面积至多 8π/D²。",
+      "quantifiers": "对每个满足前提的 F 和每个正实数 ε，面积下确界为零等价于存在一种允许的正次数首一多项式，其面积小于 ε。",
+      "scope_and_credit": "原刊第 4 题的另一问涉及仅凭超限直径决定面积下确界。本条的结论限定在第二问的零下确界蕴含。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最终声明通过 compact_reduction 覆盖无界分支，其紧集分支接受超限直径非严格下界，故提交的解答范围包含临界值。",
+      "clause": "fixed-lean-submission-credit",
+      "conclusion": "登记的 Submissions.Erdos1040CapacityPolynomialSublevels.CapacityOne.proof 在固定 Lean 文件中确实声明为同一全范围命题的解答。该记录支持归功于 Declan Gessel 提交该固定解答。",
+      "definitions": "固定 Jig 解答的 Foundation 根乘积、面积下确界和超限直径定义，与 EHP1040 中定义逐项对应，差异是命名空间及限定名。",
+      "dependencies": "依据为原公开提交对象、同一提交的登记 JSON 和固定 Lean 文本。登记字段 expect=green 表示预期状态。当前审查为文本对应和归功复审，内核核验状态未知。 https://github.com/WoshuaJolk/jig-verifier/commit/a23af0a9a7a426a97d5b7efd8ccc2a5a4f5eaa7c",
+      "hypotheses": "公开提交 a23af0a9a7a426a97d5b7efd8ccc2a5a4f5eaa7c 将 GitHub 作者记为 declangessel，用户编号 41762496。提交消息及登记一致指向制品 677f4878-3c59-431e-9d87-3f7604a722f0。",
+      "nonvacuity": "公开提交同时新增登记文件与 4404 行 Lean 解答；指定的本地副本分别计算出的 Git blob 哈希都与提交记录一致，登记声明可定位到该 Lean 文件末尾。",
+      "quantifiers": "登记的最终 proof 声明类型是 Erdos1040Foundation.statement，其全称量词同样遍历任意闭无限复平面子集。",
+      "scope_and_credit": "Declan Gessel 的署名限于向公开 Jig 仓库提交这份固定 Lean 解答。1958 年的提问归于 Erdős、Herzog 和 Piranian，后续书面结果按 Tzachristas 预印本所述归功。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e61175d99ec16444ede27506a1e1fe99058a4a538dba139053508f4ac0d4db0",
+  "repository": "lean4human/L4H-20261215-093451-9159-TransfiniteDiameterAtLeastOneForcesZeroAreaInfimum",
+  "reviewer_operation": "site-review-gjy5F4xRefUmgCpcZUMBS4Xu4LrfIcP-gcMmukrrlEk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊印刷页 135 第 4 题先问面积下确界能否由超限直径决定，再明确提出在超限直径至少为一时是否为零。本题对应第二问。该页引用多项式式（1），后续预印本 arXiv:2609.06050v1 的式（1.1）直接写明所有正次数的首一根乘积、重根、严格模长阈值与平面面积。其定理 1.1、命题 7.1 与命题 7.2 分别处理任意容量一紧集、容量大于一紧集和无界集，推论 7.3 对所有闭无限集给出与冻结目标同向的结论。固定 Jig 解答的最终提交声明引用同一全范围命题，GitHub 公开提交及同提交登记支持提交归功。 https://arxiv.org/html/2609.06050v1#S7.Thmtheorem3",
+  "source_digest": "76e217d218f171bc7395ca62151ea8e560cf66680097d37e9697a480d0eea6bb",
+  "target_id": "proposition"
+}
