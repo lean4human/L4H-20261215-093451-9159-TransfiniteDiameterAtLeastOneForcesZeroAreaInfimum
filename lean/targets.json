@@ -15,16 +15,16 @@
       "state": "preparing",
       "target_digest": "c1570998978647749212356b678fe995d948cb85d6bd4c0f71ee2fdb0a90b0f6",
       "source": {
-        "revision": "5379020f7d682f1cf7635b5c0277544a3129c623",
+        "revision": "d1b25b54625d5551f78512fd0f0299b267d3085c",
         "path": "README.md",
-        "sha256": "b7fe1a53e737f84480f1ae24d4f875dd7637ea4ed030443fa943cd250cff61b4",
+        "sha256": "76e217d218f171bc7395ca62151ea8e560cf66680097d37e9697a480d0eea6bb",
         "authors": [
           "Paul Erdős",
           "Fritz Herzog",
           "George Piranian"
         ],
         "locator": "§4, Problem 4, printed p. 135, second question. Equation (1) on p. 125 and the opening of §4 give the polynomial and area conventions.",
-        "prior_credit": "Ghosh and Ramachandran prove the compact case above one. Ioannis Tzachristas proves the general threshold in a preprint. Declan Gessel gives an independent Lean proof verified by Jig."
+        "prior_credit": "Ghosh and Ramachandran prove the compact case above one. Ioannis Tzachristas proves the general threshold in a preprint. Declan Gessel submitted a Lean proof for the same threshold to the public Jig repository."
       },
       "reading": {
         "en": {
