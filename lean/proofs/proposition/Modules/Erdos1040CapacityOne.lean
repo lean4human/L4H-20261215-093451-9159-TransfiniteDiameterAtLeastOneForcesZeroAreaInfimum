@@ -63,7 +63,8 @@ a23af0a9a7a426a97d5b7efd8ccc2a5a4f5eaa7c.
 https://github.com/WoshuaJolk/jig-verifier/blob/a23af0a9a7a426a97d5b7efd8ccc2a5a4f5eaa7c/Submissions/Erdos1040CapacityPolynomialSublevels/CapacityOne.lean
 
 Modified for Lean4Human problem 9159. Ten comments were adjusted for the
-submission text rules. The proof code is preserved. SPDX-License-Identifier: Apache-2.0
+submission text rules, and the proof was adapted to the pinned Mathlib interfaces.
+SPDX-License-Identifier: Apache-2.0
 Full license: https://github.com/WoshuaJolk/jig-verifier/blob/a23af0a9a7a426a97d5b7efd8ccc2a5a4f5eaa7c/LICENSE
 -/
 
@@ -862,8 +863,10 @@ theorem coeFn_restrictL2 (s : Set ℂ) (f : Lp ℝ 2 (volume : Measure ℂ)) :
 noncomputable def cutoffLog (r : ℝ) : ℂ → ℝ := (ball 0 r).indicator (fun z => Real.log ‖z‖)
 
 theorem memLp_cutoffLog (r : ℝ) : MemLp (cutoffLog r) 2 volume := by
-  apply (memLp_indicator_iff_restrict isOpen_ball.measurableSet).2
-  simpa using memLp_log_norm_sub_bounded 0 (ball 0 r) isBounded_ball
+  have hs : NullMeasurableSet (ball (0 : ℂ) r) (volume : Measure ℂ) :=
+    (measurableSet_ball : MeasurableSet (ball (0 : ℂ) r)).nullMeasurableSet
+  exact (memLp_indicator_iff_restrict (p := 2) (f := fun z : ℂ => Real.log ‖z‖) hs).mpr
+    (by simpa only [sub_zero] using memLp_log_norm_sub_bounded 0 (ball 0 r) isBounded_ball)
 
 noncomputable def cutoffL2 (r : ℝ) : Lp ℝ 2 (volume : Measure ℂ) :=
   (memLp_cutoffLog r).toLp (cutoffLog r)
@@ -1037,8 +1040,8 @@ noncomputable def l2ToL1LinearMap : Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 1 μ where
 
 theorem norm_l2ToL1_le (f : Lp ℝ 2 μ) : ‖l2ToL1 f‖ ≤ ‖f‖ := by
   rw [l2ToL1, Lp.norm_toLp, Lp.norm_def]
-  exact ENNReal.toReal_mono (Lp.memLp f).2.ne
-    (eLpNorm_le_eLpNorm_of_exponent_le (by norm_num : (1 : ℝ≥0∞) ≤ 2) (Lp.memLp f).1)
+  exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f)
+    (eLpNorm_le_eLpNorm_of_exponent_le (by norm_num : (1 : ℝ≥0∞) ≤ 2))
 
 noncomputable def l2ToL1Operator : Lp ℝ 2 μ →L[ℝ] Lp ℝ 1 μ :=
   l2ToL1LinearMap.mkContinuous 1 (fun f ↦ by simpa [l2ToL1LinearMap] using norm_l2ToL1_le f)
@@ -1164,7 +1167,7 @@ theorem integral_norm_coeFn_le (f : Lp ℝ 2 μ) :
   let e : Lp ℝ 2 μ :=
     indicatorConstLp 2 MeasurableSet.univ (measure_ne_top μ Set.univ) (1 : ℝ)
   have hn : ‖n‖ = ‖f‖ := by
-    rw [Lp.norm_toLp, eLpNorm_norm, Lp.norm_def]
+    rw [Lp.norm_toLp, eLpNorm_norm _ (Lp.aestronglyMeasurable f), Lp.norm_def]
   have he : inner ℝ e n = ∫ z, ‖f z‖ ∂μ := by
     rw [L2.inner_indicatorConstLp_one, Measure.restrict_univ]
     exact integral_congr_ae (Lp.memLp f).norm.coeFn_toLp
@@ -3374,7 +3377,7 @@ theorem exists_equilibrium_candidate_ambient {K : Set ℂ} (hcompact : IsCompact
         ∂(ν.prod ν : Measure (ℂ × ℂ)) := by
   let : CompactSpace K := isCompact_iff_compactSpace.mp hcompact
   obtain ⟨μ, hμ⟩ := exists_equilibrium_candidate hcompact hcap
-  let ν := μ.map measurable_subtype_coe.aemeasurable
+  let ν := μ.map (Subtype.val : K → ℂ)
   have hprod : (ν.prod ν : Measure (ℂ × ℂ)) =
       (μ.prod μ : Measure (K × K)).map (Prod.map Subtype.val Subtype.val) :=
     Measure.map_prod_map _ _ measurable_subtype_coe measurable_subtype_coe
@@ -3657,7 +3660,7 @@ noncomputable section
 
 /-- The ambient pushforward of a probability measure on a planar subset. -/
 def ambient {K : Set ℂ} (μ : ProbabilityMeasure K) : ProbabilityMeasure ℂ :=
-  μ.map measurable_subtype_coe.aemeasurable
+  μ.map (Subtype.val : K → ℂ)
 
 theorem ambient_compl {K : Set ℂ} (hK : IsClosed K) (μ : ProbabilityMeasure K) :
     (ambient μ : Measure ℂ) Kᶜ = 0 := by
@@ -3790,7 +3793,7 @@ theorem rootPolynomial_sublevel_subset_ball {S : Set ℂ} {R : ℝ}
     linarith
   have hp : 1 ≤ ‖rootPolynomial w z‖ := by
     rw [rootPolynomial, norm_prod]
-    exact Finset.one_le_prod (fun i _ => hfactor i)
+    exact Finset.one_le_prod₀ (fun i _ => hfactor i)
   exact (not_lt_of_ge hp) hz
 
 /-- One compactly supported probability with a positive potential margin
